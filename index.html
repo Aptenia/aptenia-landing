@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptenia — Landing Page</title>
+  <meta name="description" content="Consultora de ingeniería operativa, desarrollo de software offline-first e inteligencia artificial aplicada a operaciones industriales y faenas en Chile." />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aptenia.cl/" />
+  <meta property="og:title" content="Aptenia — Ingeniería Operativa, Software a Medida e IA Aplicada" />
+  <meta property="og:description" content="Sistemas de operación, software sin señal y agentes de IA bajo control humano para empresas que trabajan en terreno." />
+  <meta property="og:locale" content="es_CL" />
+  <meta name="theme-color" content="#1B4F5E" />
+
+  <!-- Favicon SVG inline (Isotipo 3x3 Aptenia) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='8' fill='%23ffffff'/%3E%3Ccircle cx='14' cy='14' r='4.5' fill='%231B4F5E'/%3E%3Ccircle cx='36' cy='14' r='4.5' fill='%231B4F5E'/%3E%3Ccircle cx='14' cy='36' r='4.5' fill='%231B4F5E'/%3E%3Ccircle cx='58' cy='36' r='4.5' fill='%231B4F5E'/%3E%3Ccircle cx='36' cy='58' r='4.5' fill='%231B4F5E'/%3E%3Ccircle cx='58' cy='58' r='4.5' fill='%231B4F5E'/%3E%3Cpath d='M14 58V47H36V25H58V14' stroke='%231B4F5E' stroke-width='5.5' stroke-linecap='square' stroke-linejoin='miter' fill='none'/%3E%3Ccircle cx='14' cy='58' r='5' fill='%231B4F5E'/%3E%3Ccircle cx='36' cy='36' r='5' fill='%23F87529'/%3E%3Ccircle cx='58' cy='14' r='5' fill='%23F87529'/%3E%3C/svg%3E" />
+
+  <!-- Tipografías Corporativas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: {
+              DEFAULT: '#1B4F5E',
+              dark: '#133A46',
+              tint: '#F2F7F8',
+            },
+            signal: {
+              DEFAULT: '#F87529',
+              dark: '#D95D16',
+            },
+            hairline: '#D8E2E5',
+            stonebg: '#F5F7F8',
+          },
+          fontFamily: {
+            sans: ['Barlow', 'system-ui', 'sans-serif'],
+            condensed: ['"Barlow Semi Condensed"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Protección estricta contra overflow horizontal sin romper position: sticky */
+    html, body, header, main, footer {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
+      font-family: 'Barlow', system-ui, sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Botón primario arquitectónico: Verde Petróleo + Nodo Naranjo 7px */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      height: 44px;
+      padding: 0 20px;
+      background-color: #1B4F5E;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: 4px;
+      border: 1px solid #1B4F5E;
+      transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), border-color 160ms cubic-bezier(0.2, 0, 0, 1);
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background-color: #133A46;
+      border-color: #133A46;
+    }
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .btn-primary .node-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #F87529;
+      flex-shrink: 0;
+    }
+
+    /* Botón secundario limpio (WhatsApp y acciones alternativas) */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 44px;
+      padding: 0 18px;
+      background-color: #FFFFFF;
+      color: #1B4F5E;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms cubic-bezier(0.2, 0, 0, 1);
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: #1B4F5E;
+      background-color: #F5F7F8;
+    }
+
+    /* Micro-nodos en intersecciones de retícula (contenidos dentro del marco) */
+    .grid-node {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #1B4F5E;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Pestañas arquitectónicas con indicador inferior deslizante #F87529 */
+    .arch-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #64748B;
+      border-bottom: 2px solid transparent;
+      transition: color 180ms cubic-bezier(0.2, 0, 0, 1);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .arch-tab:hover {
+      color: #1B4F5E;
+    }
+    .arch-tab:focus-visible {
+      outline: 2px solid #1B4F5E;
+      outline-offset: -2px;
+    }
+    .arch-tab[aria-selected="true"] {
+      color: #1B4F5E;
+    }
+    .arch-tab .tab-node {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: transparent;
+      transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+      flex-shrink: 0;
+    }
+    .arch-tab[aria-selected="true"] .tab-node {
+      background-color: #1B4F5E;
+    }
+
+    /* Indicador deslizante de pestañas (200ms sin rebote) */
+    #hero-tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background-color: #F87529;
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), width 200ms cubic-bezier(0.2, 0, 0, 1);
+      pointer-events: none;
+    }
+
+    /* Transición mecánica de paneles del visor (180ms, 4px) */
+    .hero-panel-enter {
+      animation: panelFadeSlide 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @keyframes panelFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Transición mecánica de modales (180ms, escala 0.985 -> 1) */
+    .modal-backdrop {
+      transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .modal-panel {
+      animation: modalScaleIn 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @keyframes modalScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Pulso de señal en isotipo Navbar y Footer (450ms) */
+    .iso-path {
+      stroke-dasharray: 112;
+      stroke-dashoffset: 0;
+    }
+    .iso-animate .iso-path {
+      animation: isoTrace 450ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .iso-animate .iso-node-mid {
+      animation: isoNodeLit 160ms cubic-bezier(0.2, 0, 0, 1) 210ms both;
+    }
+    .iso-animate .iso-node-end {
+      animation: isoNodeLit 160ms cubic-bezier(0.2, 0, 0, 1) 360ms both;
+    }
+    @keyframes isoTrace {
+      from { stroke-dashoffset: 112; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes isoNodeLit {
+      from { fill: #1B4F5E; }
+      to { fill: #F87529; }
+    }
+
+    /* Pulso de señal en conectores ortogonales (Hero y Método) */
+    .signal-trace {
+      stroke-dasharray: 16 140;
+      stroke-dashoffset: 156;
+      animation: signalFlow 2.6s cubic-bezier(0.2, 0, 0, 1) 400ms 1 both;
+    }
+    @keyframes signalFlow {
+      0% { stroke-dashoffset: 156; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { stroke-dashoffset: -16; opacity: 0; }
+    }
+
+    .method-signal-dot {
+      position: absolute;
+      top: 31px;
+      left: 32px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #F87529;
+      pointer-events: none;
+      z-index: 5;
+      animation: methodPulse 4.2s cubic-bezier(0.2, 0, 0, 1) 300ms 1 both;
+    }
+    @keyframes methodPulse {
+      0% { left: 32px; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { left: calc(100% - 40px); opacity: 0; }
+    }
+
+    /* Micro-nodos de celda (cambio discreto de color al hover, sin elevar tarjetas) */
+    .cell-node {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #1B4F5E;
+      transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+      flex-shrink: 0;
+    }
+    .cell-hover-group:hover .cell-node {
+      background-color: #133A46;
+      box-shadow: 0 0 0 3px #D8E2E5;
+    }
+
+    /* Entrada casi imperceptible al hacer scroll (280ms, 8px, una sola vez) */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 280ms cubic-bezier(0.2, 0, 0, 1), transform 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Inputs y textarea arquitectónicos (radio estricto 4px) */
+    .arch-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      font-size: 0.9375rem;
+      color: #0F172A;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .arch-input:focus {
+      outline: none;
+      border-color: #1B4F5E;
+      box-shadow: 0 0 0 2px rgba(27, 79, 94, 0.14);
+    }
+    .arch-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      font-size: 0.9375rem;
+      color: #0F172A;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .arch-textarea:focus {
+      outline: none;
+      border-color: #1B4F5E;
+      box-shadow: 0 0 0 2px rgba(27, 79, 94, 0.14);
+    }
+
+    /* Ícono chevron FAQ */
+    .faq-icon {
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-trigger[aria-expanded="true"] {
+      background-color: #F5F7F8;
+    }
+
+    /* Acordeón FAQ suave (220ms sin rebote) */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .faq-content[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding-bottom: 0 !important;
+      transition: padding-bottom 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .faq-content[data-open="true"] .faq-inner {
+      padding-bottom: 1rem !important;
+    }
+
+    /* Ajustes de diseño: títulos condensados, tamaño mínimo legible, contraste del naranjo */
+    h1, h2 {
+      font-family: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    .text-\[11px\] { font-size: 12.5px !important; }
+    .text-\[9\.5px\], .text-\[9px\] { font-size: 10.5px !important; }
+    .text-\[\#F87529\] { color: #D95D16 !important; }
+    #ia-aplicada .text-\[\#F87529\] { color: #F87529 !important; }
+    .grid-node { display: none; }
+    .reveal-block:not(.is-visible) .method-signal-dot { animation-play-state: paused; }
+
+    /* Respeto estricto a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .method-signal-dot,
+      .signal-trace {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-[#1B4F5E] selection:text-white">
+
+  <!-- =========================================================
+       0. NAVBAR FIJA (1PX BORDER-BOTTOM + MENÚ MÓVIL)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Logo Oficial Aptenia (Pulso de señal al cargar y al hover) -->
+      <a href="#" class="brand-logo-trigger flex items-center gap-2.5 sm:gap-3 min-w-0 focus:outline-none" aria-label="Aptenia — Inicio">
+        <svg class="brand-iso iso-animate w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="14" cy="14" r="4.5" fill="#1B4F5E"/>
+          <circle cx="36" cy="14" r="4.5" fill="#1B4F5E"/>
+          <circle cx="14" cy="36" r="4.5" fill="#1B4F5E"/>
+          <circle cx="58" cy="36" r="4.5" fill="#1B4F5E"/>
+          <circle cx="36" cy="58" r="4.5" fill="#1B4F5E"/>
+          <circle cx="58" cy="58" r="4.5" fill="#1B4F5E"/>
+          <path class="iso-path" d="M14 58V47H36V25H58V14" stroke="#1B4F5E" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <circle cx="14" cy="58" r="5" fill="#1B4F5E"/>
+          <circle class="iso-node-mid" cx="36" cy="36" r="5" fill="#F87529"/>
+          <circle class="iso-node-end" cx="58" cy="14" r="5" fill="#F87529"/>
+        </svg>
+        <div class="leading-none min-w-0">
+          <span class="block text-[19px] sm:text-[21px] font-bold tracking-tight text-[#1B4F5E] truncate">aptenia</span>
+          <span class="hidden sm:block font-condensed text-[9.5px] font-semibold tracking-[0.14em] text-[#1B4F5E]/80 uppercase mt-0.5 truncate">Engineering &amp; Software Consultancy</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Navegación principal">
+        <a href="#capacidades" class="hover:text-[#1B4F5E] transition-colors">Capacidades</a>
+        <a href="#ia-aplicada" class="hover:text-[#1B4F5E] transition-colors">Principios IA</a>
+        <a href="#casos" class="hover:text-[#1B4F5E] transition-colors">Casos y Productos</a>
+        <a href="#metodo" class="hover:text-[#1B4F5E] transition-colors">Método</a>
+        <a href="#contacto" class="hover:text-[#1B4F5E] transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Acciones Navbar -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://wa.me/56987464196?text=Hola%20Aptenia%2C%20me%20interesa%20conversar%20sobre%20ingenier%C3%ADa%20de%20software%20o%20IA%20para%20nuestra%20operaci%C3%B3n."
+           target="_blank" rel="noopener noreferrer"
+           title="Escribir por WhatsApp (+56 9 8746 4196)"
+           aria-label="WhatsApp Aptenia"
+           class="hidden sm:inline-flex w-10 h-10 items-center justify-center rounded-[4px] border border-[#CBD5E1] text-[#1B4F5E] hover:border-[#1B4F5E] hover:bg-stonebg transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.973 9.973 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.857-.117-.429-.136-.979-.318-1.682-.622-2.959-1.277-4.892-4.254-5.04-4.451-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.425-.069.665.507.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.047 1.131 1.008 2.084 1.32 2.38 1.468.296.148.468.123.64-.074.172-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z"/></svg>
+        </a>
+
+        <a href="#contacto" class="btn-primary text-xs sm:text-sm !h-9 sm:!h-10 !px-3 sm:!px-4 whitespace-nowrap">
+          <span class="node-dot" aria-hidden="true"></span>
+          <span>Agendar diagnóstico</span>
+        </a>
+
+        <!-- Botón Hamburguesa Móvil -->
+        <button id="mobile-menu-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Abrir menú"
+                class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-[4px] border border-hairline text-[#1B4F5E] hover:bg-stonebg transition-colors cursor-pointer">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="square">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="square">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="6" y1="18" x2="18" y2="6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-hairline">
+      <nav class="max-w-7xl mx-auto px-4 py-3 space-y-1 text-sm font-medium text-slate-700" aria-label="Navegación móvil">
+        <a href="#capacidades" class="mobile-nav-link block px-3 py-2.5 rounded-[4px] hover:bg-stonebg hover:text-[#1B4F5E]">Capacidades</a>
+        <a href="#ia-aplicada" class="mobile-nav-link block px-3 py-2.5 rounded-[4px] hover:bg-stonebg hover:text-[#1B4F5E]">Principios IA</a>
+        <a href="#casos" class="mobile-nav-link block px-3 py-2.5 rounded-[4px] hover:bg-stonebg hover:text-[#1B4F5E]">Casos y Productos</a>
+        <a href="#metodo" class="mobile-nav-link block px-3 py-2.5 rounded-[4px] hover:bg-stonebg hover:text-[#1B4F5E]">Método</a>
+        <a href="#contacto" class="mobile-nav-link block px-3 py-2.5 rounded-[4px] hover:bg-stonebg hover:text-[#1B4F5E]">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR MAESTRO CON MARCO ARQUITECTÓNICO DE 1PX -->
+  <main class="w-full max-w-7xl mx-auto border-x border-hairline bg-white">
+
+    <!-- =========================================================
+         1. HERO EDITORIAL SUIZO-INDUSTRIAL (NUNCA CON REVEAL OCULTO)
+         ========================================================= -->
+    <section class="relative border-b border-hairline">
+      <span class="grid-node -bottom-[3px] left-0" aria-hidden="true"></span>
+      <span class="grid-node -bottom-[3px] right-0" aria-hidden="true"></span>
+
+      <div class="grid lg:grid-cols-12">
+
+        <!-- Columna Izquierda (6 cols): Propuesta de Valor -->
+        <div class="lg:col-span-6 min-w-0 flex flex-col justify-between lg:border-r border-hairline">
+          <div class="p-6 sm:p-10 lg:p-12">
+            <div class="inline-flex items-center gap-2 font-condensed text-xs font-bold tracking-[0.16em] uppercase text-[#1B4F5E] mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#1B4F5E]" aria-hidden="true"></span>
+              <span>Ingeniería Operativa · Software a Medida · IA Aplicada</span>
+            </div>
+
+            <h1 class="text-[40px] sm:text-[52px] lg:text-[60px] font-bold text-slate-900 leading-[1.02]">
+              Software para operaciones que no se detienen sin señal.
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Sistemas de operación, apps offline-first y agentes de IA bajo control humano para empresas que trabajan en terreno. Reemplazamos planillas y papel por plataformas auditables con trazabilidad por QR.
+            </p>
+
+            <!-- Jerarquía de CTAs -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#contacto" class="btn-primary">
+                <span class="node-dot" aria-hidden="true"></span>
+                <span>Agendar diagnóstico técnico</span>
+              </a>
+              <a href="https://wa.me/56987464196?text=Hola%20Jos%C3%A9%2C%20me%20interesa%20evaluar%20un%20proyecto%20con%20Aptenia."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-secondary">
+                <svg class="w-4 h-4 text-[#1B4F5E]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.973 9.973 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.857-.117-.429-.136-.979-.318-1.682-.622-2.959-1.277-4.892-4.254-5.04-4.451-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.425-.069.665.507.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.047 1.131 1.008 2.084 1.32 2.38 1.468.296.148.468.123.64-.074.172-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z"/></svg>
+                <span>Hablar por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Franja inferior de 3 credenciales concretas -->
+          <div class="grid sm:grid-cols-3 border-t border-hairline bg-stonebg">
+            <div class="p-5 min-w-0 sm:border-r border-b sm:border-b-0 border-hairline">
+              <div class="font-mono text-xs font-semibold text-[#1B4F5E]">OFFLINE-FIRST</div>
+              <p class="text-xs text-slate-600 mt-1">Operación continua en faena sin conexión a internet.</p>
+            </div>
+            <div class="p-5 min-w-0 sm:border-r border-b sm:border-b-0 border-hairline">
+              <div class="font-mono text-xs font-semibold text-[#1B4F5E]">IA AUDITABLE</div>
+              <p class="text-xs text-slate-600 mt-1">SQL solo lectura y agentes con aprobación humana.</p>
+            </div>
+            <div class="p-5 min-w-0">
+              <div class="font-mono text-xs font-semibold text-[#1B4F5E]">PROTOTIPO EN 2 SEMANAS</div>
+              <p class="text-xs text-slate-600 mt-1">Primer flujo validado en operación real.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha (6 cols): Visor Arquitectónico Interactivo -->
+        <div class="lg:col-span-6 min-w-0 flex flex-col bg-stonebg border-t lg:border-t-0 border-hairline">
+          <!-- Barra de Pestañas Arquitectónicas con indicador deslizante -->
+          <div class="bg-white border-b border-hairline px-3 flex items-center justify-between max-w-full overflow-x-auto">
+            <div class="relative flex items-center min-w-0" role="tablist" aria-label="Arquitecturas en vivo de Aptenia">
+              <button type="button" role="tab" id="tab-reinamar" aria-selected="true" aria-controls="panel-reinamar" tabindex="0" class="arch-tab">
+                <span class="tab-node" aria-hidden="true"></span>
+                <span>Cliente: Reinamar</span>
+              </button>
+              <button type="button" role="tab" id="tab-ia" aria-selected="false" aria-controls="panel-ia" tabindex="-1" class="arch-tab">
+                <span class="tab-node" aria-hidden="true"></span>
+                <span>Agentes &amp; IA</span>
+              </button>
+              <button type="button" role="tab" id="tab-avizor" aria-selected="false" aria-controls="panel-avizor" tabindex="-1" class="arch-tab">
+                <span class="tab-node" aria-hidden="true"></span>
+                <span>Producto: Avizor</span>
+              </button>
+              <span id="hero-tab-indicator" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- PANEL 1: CLIENTE REINAMAR -->
+          <div id="panel-reinamar" role="tabpanel" aria-labelledby="tab-reinamar" class="p-5 sm:p-8 flex-1 flex flex-col justify-center min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-5">
+              <span class="font-condensed font-bold uppercase tracking-[0.12em] text-[#1B4F5E]">Caso Cliente · Reinamar LTDA</span>
+              <span class="font-mono text-[11px] text-slate-500">SINCRONIZACIÓN OFFLINE</span>
+            </div>
+
+            <!-- Composición: Faena -> Conector Ortogonal 90° -> Administración -->
+            <div class="grid sm:grid-cols-11 items-center gap-0">
+              <!-- Faena / Planta -->
+              <div class="sm:col-span-5 min-w-0 bg-white border border-hairline rounded-[4px] p-4">
+                <div class="flex items-center justify-between pb-2.5 border-b border-hairline text-[11px]">
+                  <span class="font-mono font-semibold text-[#1B4F5E]">FAENA · OFFLINE</span>
+                  <span class="inline-flex items-center gap-1 font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-[4px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Activo
+                  </span>
+                </div>
+                <div class="mt-3 space-y-1.5">
+                  <div class="font-mono text-xs text-slate-500">Bolsa QR #76R8QB</div>
+                  <div class="text-sm font-bold text-slate-900">Planta · Conteo a Ciegas</div>
+                </div>
+                <div id="reinamar-pill" class="mt-3.5 px-2.5 py-1.5 rounded-[4px] border border-orange-200 bg-orange-50 text-[11px] font-medium text-orange-900 transition-colors duration-200">
+                  Diferencia -1 en planta (Bloqueada)
+                </div>
+              </div>
+
+              <!-- Conector Ortogonal SVG 90° con pulso de señal naranjo -->
+              <div class="sm:col-span-1 min-w-0 flex items-center justify-center py-2 sm:py-0" aria-hidden="true">
+                <svg class="hidden sm:block w-full max-w-full h-auto" viewBox="0 0 48 64" fill="none">
+                  <path d="M0 44 H24 V20 H48" stroke="#1B4F5E" stroke-width="2.5" stroke-linecap="square"/>
+                  <path class="signal-trace" d="M0 44 H24 V20 H48" stroke="#F87529" stroke-width="2.5" stroke-linecap="square"/>
+                  <circle cx="24" cy="32" r="4" fill="#F87529"/>
+                </svg>
+                <svg class="sm:hidden w-8 max-w-full h-10" viewBox="0 0 32 40" fill="none">
+                  <path d="M16 0 V40" stroke="#1B4F5E" stroke-width="2.5"/>
+                  <path class="signal-trace" d="M16 0 V40" stroke="#F87529" stroke-width="2.5"/>
+                  <circle cx="16" cy="20" r="4" fill="#F87529"/>
+                </svg>
+              </div>
+
+              <!-- Administración / Estado de Pago -->
+              <div class="sm:col-span-5 min-w-0 bg-white border border-hairline rounded-[4px] p-4">
+                <div class="flex items-center justify-between pb-2.5 border-b border-hairline text-[11px]">
+                  <span class="font-mono font-semibold text-[#1B4F5E]">ADMINISTRACIÓN</span>
+                  <span class="font-mono text-slate-500">V°B DOBLE</span>
+                </div>
+                <div class="mt-3">
+                  <div class="text-xs text-slate-500">Estado de Pago N° 2</div>
+                  <div class="font-mono text-2xl font-bold text-[#1B4F5E] tabular-nums mt-0.5">$250.000</div>
+                  <div class="text-[11px] font-mono text-slate-500">Neto · 0 doble cobro</div>
+                </div>
+                <div class="mt-3.5 pt-2.5 border-t border-hairline text-[11px] text-slate-600" id="reinamar-office-note">
+                  Retenido hasta aprobación administrativa con motivo.
+                </div>
+              </div>
+            </div>
+
+            <!-- Interruptor Interactivo -->
+            <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-600">Simular flujo de control administrativo:</span>
+              <button type="button" id="reinamar-toggle-btn" class="btn-secondary !h-9 !px-3.5 text-xs">
+                <span>Simular aprobación admin</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 2: AGENTES & IA -->
+          <div id="panel-ia" role="tabpanel" aria-labelledby="tab-ia" class="p-5 sm:p-8 flex-1 flex flex-col justify-center min-w-0 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
+              <span class="font-condensed font-bold uppercase tracking-[0.12em] text-[#1B4F5E]">Consulta Determinista · Datos Propios</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-white border border-hairline rounded-[4px] text-[#1B4F5E]">READ-ONLY SQL</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-2 mb-4">
+              <button type="button" data-ai-idx="0" class="ai-query-btn min-w-0 text-left p-3 rounded-[4px] border border-[#1B4F5E] bg-white text-xs font-semibold text-[#1B4F5E] cursor-pointer">
+                "Desviaciones por faena este mes"
+              </button>
+              <button type="button" data-ai-idx="1" class="ai-query-btn min-w-0 text-left p-3 rounded-[4px] border border-hairline bg-white text-xs font-medium text-slate-600 hover:border-[#1B4F5E] cursor-pointer">
+                "Fugas hidráulicas reiteradas"
+              </button>
+            </div>
+
+            <!-- Bloque SQL -->
+            <div class="bg-white border border-hairline rounded-[4px] p-3.5 font-mono text-xs text-slate-700 max-w-full overflow-x-auto whitespace-pre-wrap break-words" id="ai-sql-box">SELECT faena, COUNT(*) AS ordenes, SUM(diferencia) AS faltantes FROM ordenes_lavado WHERE periodo = '2026-12' GROUP BY faena;</div>
+
+            <!-- Conector Ortogonal Vertical -->
+            <div class="pl-6 py-1" aria-hidden="true">
+              <svg class="w-6 h-8" viewBox="0 0 24 32" fill="none">
+                <path d="M12 0 V32" stroke="#1B4F5E" stroke-width="2"/>
+                <circle cx="12" cy="16" r="3.5" fill="#F87529"/>
+              </svg>
+            </div>
+
+            <!-- Respuesta Verificada -->
+            <div class="bg-white border border-hairline rounded-[4px] p-4">
+              <div class="flex items-center justify-between text-xs font-semibold text-[#1B4F5E] mb-1.5">
+                <span>Dato exacto verificado (Cero alucinaciones)</span>
+                <span class="font-mono text-[11px] text-slate-400">0.14s</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed" id="ai-answer-body">
+                <strong>Minera Demo SpA (Faena Norte)</strong> registra 1 prenda faltante sobre 13 declaradas (7,7 %). Constructora Andes SpA presenta 0 % de desviación en 26 prendas.
+              </p>
+            </div>
+          </div>
+
+          <!-- PANEL 3: PRODUCTO AVIZOR -->
+          <div id="panel-avizor" role="tabpanel" aria-labelledby="tab-avizor" class="p-5 sm:p-8 flex-1 flex flex-col justify-center min-w-0 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
+              <span class="font-condensed font-bold uppercase tracking-[0.12em] text-[#1B4F5E]">Producto Propio · Avizor GMAO</span>
+              <span class="font-mono text-[11px] text-slate-500">RCM SAE JA1011</span>
+            </div>
+
+            <div class="bg-white border border-hairline rounded-[4px] p-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-900">Check List Pre-Uso · EX-12 Excavadora</span>
+                <span class="font-mono text-slate-500 tabular-nums">4.812 h</span>
+              </div>
+              <p class="text-xs text-orange-800 bg-orange-50 border border-orange-200 rounded-[4px] px-2.5 py-1.5 mt-2.5">
+                Condición no transable: fuga en manguera hidráulica &rarr; <strong>OT-1042</strong> creada automáticamente.
+              </p>
+            </div>
+
+            <div class="pl-6 py-1" aria-hidden="true">
+              <svg class="w-6 h-7" viewBox="0 0 24 28" fill="none">
+                <path d="M12 0 V28" stroke="#1B4F5E" stroke-width="2"/>
+                <circle cx="12" cy="14" r="3.5" fill="#F87529"/>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-3 border border-hairline rounded-[4px] bg-white divide-x divide-hairline tabular-nums">
+              <div class="p-3 min-w-0">
+                <div class="text-[11px] text-slate-500 truncate">Disponibilidad</div>
+                <div class="font-mono text-base sm:text-lg font-bold text-[#1B4F5E] mt-0.5">91,4 %</div>
+              </div>
+              <div class="p-3 min-w-0">
+                <div class="text-[11px] text-slate-500 truncate">MTTR</div>
+                <div class="font-mono text-base sm:text-lg font-bold text-[#1B4F5E] mt-0.5">3,6 h</div>
+              </div>
+              <div class="p-3 min-w-0">
+                <div class="text-[11px] text-slate-500 truncate">Pautas OEM</div>
+                <div class="font-mono text-base sm:text-lg font-bold text-[#1B4F5E] mt-0.5">92,0 %</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. CAPACIDADES — LAYOUT ASIMÉTRICO STICKY (4 COLS + 8 COLS)
+         ========================================================= -->
+    <section id="capacidades" class="reveal-block relative border-b border-hairline scroll-mt-16">
+      <span class="grid-node -bottom-[3px] left-0" aria-hidden="true"></span>
+      <span class="grid-node -bottom-[3px] right-0" aria-hidden="true"></span>
+
+      <div class="grid lg:grid-cols-12">
+        <!-- Columna Izquierda Sticky (4 cols) -->
+        <div class="lg:col-span-4 min-w-0 p-6 sm:p-10 lg:border-r border-b lg:border-b-0 border-hairline bg-stonebg">
+          <div class="lg:sticky lg:top-24">
+            <div class="font-condensed text-xs font-bold tracking-[0.16em] uppercase text-[#1B4F5E]">01 // Capacidades</div>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900 leading-tight tracking-tight">
+              Primero ordenamos la regla de negocio. Después construimos el software.
+            </h2>
+            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+              No somos una fábrica de código genérico. Combinamos levantamiento operativo en terreno, desarrollo offline-first e inteligencia artificial determinista.
+            </p>
+            <div class="mt-6">
+              <a href="#contacto" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1B4F5E] hover:text-[#133A46] group">
+                <span>Evaluar mi operación</span>
+                <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: 4 Pilares con Divisores 1px y Micro-Nodos (8 cols) -->
+        <div class="lg:col-span-8 min-w-0 divide-y divide-hairline bg-white">
+          <div class="cell-hover-group p-6 sm:p-8 lg:p-10 grid sm:grid-cols-12 gap-4 items-start">
+            <div class="sm:col-span-2 flex items-center gap-2.5 font-mono text-sm font-semibold text-[#1B4F5E]">
+              <span class="cell-node" aria-hidden="true"></span>
+              <span>01</span>
+            </div>
+            <div class="sm:col-span-10 min-w-0">
+              <h3 class="text-xl font-bold text-slate-900">Ingeniería Operativa y Control de Gestión</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Mapeo de roles, estados bloqueados con historial inmutable, modelos de mantenimiento RCM (SAE JA1011) / TPM, cuadraturas automáticas y estados de pago por contrato.
+              </p>
+            </div>
+          </div>
+
+          <div class="cell-hover-group p-6 sm:p-8 lg:p-10 grid sm:grid-cols-12 gap-4 items-start">
+            <div class="sm:col-span-2 flex items-center gap-2.5 font-mono text-sm font-semibold text-[#1B4F5E]">
+              <span class="cell-node" aria-hidden="true"></span>
+              <span>02</span>
+            </div>
+            <div class="sm:col-span-10 min-w-0">
+              <h3 class="text-xl font-bold text-slate-900">Plataformas B2B y Apps Offline-First</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Captura móvil sin señal en faena o ruta, trazabilidad por códigos QR, firmas digitales, evidencia fotográfica e integración limpia con ERP y planillas Excel.
+              </p>
+            </div>
+          </div>
+
+          <div class="cell-hover-group p-6 sm:p-8 lg:p-10 grid sm:grid-cols-12 gap-4 items-start">
+            <div class="sm:col-span-2 flex items-center gap-2.5 font-mono text-sm font-semibold text-[#1B4F5E]">
+              <span class="cell-node" aria-hidden="true"></span>
+              <span>03</span>
+            </div>
+            <div class="sm:col-span-10 min-w-0">
+              <h3 class="text-xl font-bold text-slate-900">Agentes Operacionales y Automatización Documental</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Extracción estructurada desde guías de despacho, facturas y pautas PDF; flujos Human-in-the-Loop conectados a WhatsApp y correo, y transcripción técnica de terreno.
+              </p>
+            </div>
+          </div>
+
+          <div class="cell-hover-group p-6 sm:p-8 lg:p-10 grid sm:grid-cols-12 gap-4 items-start">
+            <div class="sm:col-span-2 flex items-center gap-2.5 font-mono text-sm font-semibold text-[#1B4F5E]">
+              <span class="cell-node" aria-hidden="true"></span>
+              <span>04</span>
+            </div>
+            <div class="sm:col-span-10 min-w-0">
+              <h3 class="text-xl font-bold text-slate-900">Copilotos SQL y Reportería Ejecutiva</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Consultas gerenciales en lenguaje natural traducidas a SQL auditado en modo solo lectura, junto a informes mensuales automáticos generados en un clic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. BANDA ÚNICA DE CONTRASTE OSCURO (#133A46) — PRINCIPIOS IA
+         ========================================================= -->
+    <section id="ia-aplicada" class="reveal-block relative bg-[#133A46] text-white border-b border-hairline scroll-mt-16">
+      <div class="border-b border-white/15">
+        <div class="p-6 sm:p-10 lg:p-12 max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-condensed text-xs font-bold tracking-[0.16em] uppercase text-white/80">
+            <span class="w-2 h-2 rounded-full bg-[#F87529]" aria-hidden="true"></span>
+            <span>02 // Principios de Ingeniería e IA bajo Control Humano</span>
+          </div>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Reglas deterministas, SQL solo lectura y propiedad total de sus datos.
+          </h2>
+          <p class="mt-3 text-sm text-white/75 leading-relaxed max-w-xl">
+            Cada agente y consulta opera sobre una matriz fija de reglas verificables: sin cajas negras, con auditoría completa y aprobación humana obligatoria en decisiones críticas.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15">
+        <div class="p-6 sm:p-8 lg:p-10 min-w-0">
+          <div class="font-mono text-xs text-[#F87529] font-semibold">REGLAS DETERMINISTAS</div>
+          <h3 class="mt-2.5 text-lg font-bold text-white">Cero alucinaciones operativas</h3>
+          <p class="mt-2 text-sm text-white/75 leading-relaxed">
+            La IA clasifica, extrae y resume, pero los cálculos de cobro, inventario y mantenimiento se ejecutan en lógica verificable.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 lg:p-10 min-w-0">
+          <div class="font-mono text-xs text-[#F87529] font-semibold">SOLO LECTURA Y V°B HUMANO</div>
+          <h3 class="mt-2.5 text-lg font-bold text-white">Control antes de modificar datos</h3>
+          <p class="mt-2 text-sm text-white/75 leading-relaxed">
+            Los copilotos consultan vistas SQL en modo READ-ONLY y toda acción sugerida por un agente requiere confirmación humana.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 lg:p-10 min-w-0">
+          <div class="font-mono text-xs text-[#F87529] font-semibold">PROPIEDAD 100 % CLIENTE</div>
+          <h3 class="mt-2.5 text-lg font-bold text-white">Sin secuestro tecnológico</h3>
+          <p class="mt-2 text-sm text-white/75 leading-relaxed">
+            Sus datos nunca entrenan modelos públicos. Código fuente, bases de datos y arquitectura permanecen bajo control de su empresa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comité de compra (fusionado con Principios) -->
+      <div id="comite" class="border-t border-white/15 scroll-mt-16">
+        <div class="px-6 sm:px-8 lg:px-10 pt-6 font-condensed text-xs font-bold tracking-[0.16em] uppercase text-white/60">Pensado para todo el comité de compra</div>
+        <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15">
+          <div class="px-6 sm:px-8 lg:px-10 py-5 min-w-0">
+            <h3 class="text-base font-bold text-white">Operaciones y terreno</h3>
+            <p class="mt-1 text-sm text-white/75 leading-relaxed">Pantallas rápidas, lectura QR y captura sin señal: el equipo registra sin fricción.</p>
+          </div>
+          <div class="px-6 sm:px-8 lg:px-10 py-5 min-w-0">
+            <h3 class="text-base font-bold text-white">Gerencia y administración</h3>
+            <p class="mt-1 text-sm text-white/75 leading-relaxed">Cada movimiento con usuario, fecha y motivo. Estados de pago y costos sobre datos reales.</p>
+          </div>
+          <div class="px-6 sm:px-8 lg:px-10 py-5 min-w-0">
+            <h3 class="text-base font-bold text-white">TI y seguridad</h3>
+            <p class="mt-1 text-sm text-white/75 leading-relaxed">Exportación total de datos, trazabilidad inmutable y arquitectura documentada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CASOS Y PRODUCTOS — FICHAS TÉCNICAS DE IGUAL JERARQUÍA
+         ========================================================= -->
+    <section id="casos" class="reveal-block relative border-b border-hairline scroll-mt-16">
+      <div class="p-6 sm:p-10 lg:p-12 border-b border-hairline bg-stonebg">
+        <div class="font-condensed text-xs font-bold tracking-[0.16em] uppercase text-[#1B4F5E]">03 // Casos y Productos</div>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Desarrollos a medida para clientes y productos propios de Aptenia
+        </h2>
+      </div>
+
+      <!-- FICHA 01: CASO CLIENTE — REINAMAR LTDA -->
+      <div class="cell-hover-group grid lg:grid-cols-12 border-b border-hairline bg-white">
+        <div class="lg:col-span-7 min-w-0 p-6 sm:p-10 lg:border-r border-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-2 font-condensed text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-[4px] bg-stonebg border border-hairline text-[#1B4F5E]">
+                <span class="cell-node" aria-hidden="true"></span>
+                <span>Caso Cliente · Desarrollo a Medida</span>
+              </span>
+              <span class="font-mono text-xs text-slate-500">LAVANDERÍA INDUSTRIAL / MINERÍA</span>
+            </div>
+
+            <img src="assets/reinamar-logo.webp" alt="Reinamar · Lavandería Industrial" width="160" height="48" class="mt-5 h-12 w-auto" loading="lazy" />
+            <h3 class="mt-3 text-2xl font-bold text-slate-900">Plataforma Operacional Reinamar LTDA</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Sistema integral para controlar el ciclo completo de ropa de trabajo entre faenas mineras, transporte en ruta y planta, eliminando planillas manuales y fugas de cobro.
+            </p>
+
+            <div class="mt-6 border-t border-hairline divide-y divide-hairline text-xs">
+              <div class="py-2.5 grid grid-cols-12 gap-2">
+                <span class="col-span-4 font-mono text-slate-500">ROLES OPERATIVOS</span>
+                <span class="col-span-8 font-medium text-slate-800">6 roles: trabajador, encargado, transportista, planta, gerencia y administración.</span>
+              </div>
+              <div class="py-2.5 grid grid-cols-12 gap-2">
+                <span class="col-span-4 font-mono text-slate-500">TRAZABILIDAD</span>
+                <span class="col-span-8 font-medium text-slate-800">Bolsas con QR permanente, conteo a ciegas en planta y operación offline en faena.</span>
+              </div>
+              <div class="py-2.5 grid grid-cols-12 gap-2">
+                <span class="col-span-4 font-mono text-slate-500">FACTURACIÓN</span>
+                <span class="col-span-8 font-medium text-slate-800">Estados de pago automáticos por contrato, faena y V°B doble en PDF/Excel.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+            <button type="button" data-open-modal="modal-reinamar" class="text-xs font-semibold text-[#1B4F5E] underline underline-offset-4 hover:text-[#133A46] cursor-pointer">
+              Ver arquitectura técnica de los 6 roles
+            </button>
+            <a href="#contacto" data-select-area="Software a medida para operaciones / terreno" class="select-area-link inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4F5E] hover:text-[#133A46] group">
+              <span>Cotizar desarrollo similar</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 min-w-0 p-6 sm:p-10 bg-stonebg flex flex-col justify-center">
+          <div class="bg-white border border-hairline rounded-[4px] p-5">
+            <div class="font-mono text-[11px] text-slate-500 mb-3">RECORRIDO AUDITABLE DE ORDEN</div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between p-2.5 bg-stonebg rounded-[4px] border border-hairline">
+                <span class="font-semibold text-slate-800">01. Declaración en faena (Offline)</span>
+                <span class="font-mono text-[#1B4F5E]">QR</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 bg-stonebg rounded-[4px] border border-hairline">
+                <span class="font-semibold text-slate-800">02. Retiro con video y firma</span>
+                <span class="font-mono text-[#1B4F5E]">RUTA</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 bg-stonebg rounded-[4px] border border-hairline">
+                <span class="font-semibold text-slate-800">03. Conteo a ciegas + pesaje</span>
+                <span class="font-mono text-[#F87529]">PLANTA</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 bg-stonebg rounded-[4px] border border-hairline">
+                <span class="font-semibold text-slate-800">04. Emisión Estado de Pago</span>
+                <span class="font-mono text-[#1B4F5E]">COBRO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FICHA 02: PRODUCTO PROPIO — AVIZOR GMAO -->
+      <div class="cell-hover-group grid lg:grid-cols-12 bg-white">
+        <div class="lg:col-span-7 min-w-0 p-6 sm:p-10 lg:border-r border-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-2 font-condensed text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-[4px] bg-stonebg border border-hairline text-[#1B4F5E]">
+                <span class="cell-node" aria-hidden="true"></span>
+                <span>Producto Propio Aptenia</span>
+              </span>
+              <span class="font-mono text-xs text-slate-500">GMAO / MANTENIMIENTO DE FLOTAS</span>
+            </div>
+
+            <img src="assets/avizor-logo.webp" alt="Avizor" width="136" height="48" class="mt-5 h-12 w-auto" loading="lazy" />
+            <h3 class="mt-3 text-2xl font-bold text-slate-900">Avizor — Mantenimiento Planificado</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Plataforma propia de Aptenia para flotas de maquinaria pesada y camiones. Combina método de ingeniería, software móvil offline y seguimiento gerencial.
+            </p>
+
+            <div class="mt-6 border-t border-hairline divide-y divide-hairline text-xs">
+              <div class="py-2.5 grid grid-cols-12 gap-2">
+                <span class="col-span-4 font-mono text-slate-500">ESTÁNDARES</span>
+                <span class="col-span-8 font-medium text-slate-800">Base metodológica RCM (SAE JA1011), TPM y pautas OEM duales por km/horómetro.</span>
+              </div>
+              <div class="py-2.5 grid grid-cols-12 gap-2">
+                <span class="col-span-4 font-mono text-slate-500">CONTROL CRÍTICO</span>
+                <span class="col-span-8 font-medium text-slate-800">Check list pre-uso offline, control de neumáticos por posición y alertas TBO al 80 %.</span>
+              </div>
+              <div class="py-2.5 grid grid-cols-12 gap-2">
+                <span class="col-span-4 font-mono text-slate-500">INDICADORES</span>
+                <span class="col-span-8 font-medium text-slate-800">Disponibilidad, MTBF, MTTR, costos por hora/km e informe mensual en un clic.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+            <button type="button" data-open-modal="modal-avizor" class="text-xs font-semibold text-[#1B4F5E] underline underline-offset-4 hover:text-[#133A46] cursor-pointer">
+              Ver los 12 módulos integrados
+            </button>
+            <a href="#contacto" data-select-area="Sistema de mantenimiento de flotas (Avizor)" class="select-area-link inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B4F5E] hover:text-[#133A46] group">
+              <span>Solicitar demo de Avizor</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 min-w-0 p-6 sm:p-10 bg-stonebg flex flex-col justify-center">
+          <div class="bg-white border border-hairline rounded-[4px] p-5 tabular-nums">
+            <div class="font-mono text-[11px] text-slate-500 mb-3">TABLERO DE CONFIABILIDAD (REFERENCIA)</div>
+            <div class="grid grid-cols-2 border border-hairline rounded-[4px] divide-x divide-y divide-hairline">
+              <div class="p-3.5">
+                <div class="text-[11px] text-slate-500">Disponibilidad</div>
+                <div class="font-mono text-xl font-bold text-[#1B4F5E] mt-0.5">91,4 %</div>
+              </div>
+              <div class="p-3.5">
+                <div class="text-[11px] text-slate-500">MTTR Promedio</div>
+                <div class="font-mono text-xl font-bold text-[#1B4F5E] mt-0.5">3,6 h</div>
+              </div>
+              <div class="p-3.5">
+                <div class="text-[11px] text-slate-500">Pautas OEM</div>
+                <div class="font-mono text-xl font-bold text-[#1B4F5E] mt-0.5">92,0 %</div>
+              </div>
+              <div class="p-3.5">
+                <div class="text-[11px] text-slate-500">Alerta TBO</div>
+                <div class="font-mono text-xl font-bold text-[#F87529] mt-0.5">80 %</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. MÉTODO DE IMPLEMENTACIÓN (LÍNEA CONTINUA + PULSO)
+         ========================================================= -->
+    <section id="metodo" class="reveal-block relative border-b border-hairline bg-stonebg scroll-mt-16">
+      <div class="p-6 sm:p-10 lg:p-12 border-b border-hairline">
+        <div class="font-condensed text-xs font-bold tracking-[0.16em] uppercase text-[#1B4F5E]">04 // Método de Implementación</div>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Del levantamiento en terreno a operación estable, sin detener su trabajo
+        </h2>
+      </div>
+
+      <div class="relative bg-white">
+        <div class="hidden lg:block absolute top-[34px] left-8 right-8 h-[1px] bg-[#1B4F5E] z-0" aria-hidden="true"></div>
+        <span class="hidden lg:block method-signal-dot" aria-hidden="true"></span>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline relative z-10">
+          <div class="cell-hover-group p-6 sm:p-8 min-w-0">
+            <div class="flex items-center justify-between mb-5">
+              <span class="cell-node !w-3.5 !h-3.5 ring-4 ring-white" aria-hidden="true"></span>
+              <span class="font-mono text-xs font-semibold text-[#1B4F5E]">FASE 01</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Diagnóstico Operativo</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Levantamos procesos actuales en terreno, cuellos de botella, reglas de cobro o mantenimiento y métricas objetivo.
+            </p>
+          </div>
+
+          <div class="cell-hover-group p-6 sm:p-8 min-w-0">
+            <div class="flex items-center justify-between mb-5">
+              <span class="cell-node !w-3.5 !h-3.5 ring-4 ring-white" aria-hidden="true"></span>
+              <span class="font-mono text-xs font-semibold text-[#1B4F5E]">FASE 02</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Arquitectura y Prototipo</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Validamos flujos por rol, integraciones, seguridad de datos y alcance de automatización antes de escalar código.
+            </p>
+          </div>
+
+          <div class="cell-hover-group p-6 sm:p-8 min-w-0">
+            <div class="flex items-center justify-between mb-5">
+              <span class="cell-node !w-3.5 !h-3.5 ring-4 ring-white" aria-hidden="true"></span>
+              <span class="font-mono text-xs font-semibold text-[#1B4F5E]">FASE 03</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Desarrollo Iterativo</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Entregas funcionales continuas, pruebas en condiciones reales sin señal y carga estructurada de maestros.
+            </p>
+          </div>
+
+          <div class="cell-hover-group p-6 sm:p-8 min-w-0">
+            <div class="flex items-center justify-between mb-5">
+              <span class="cell-node !w-3.5 !h-3.5 ring-4 ring-white" aria-hidden="true"></span>
+              <span class="font-mono text-xs font-semibold text-[#1B4F5E]">FASE 04</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Puesta en Marcha</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Capacitación práctica en terreno por rol, marcha blanca acompañada y ajuste continuo según indicadores.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PREGUNTAS FRECUENTES B2B (ACORDEÓN SUAVE 1PX)
+         ========================================================= -->
+    <section id="faq" class="reveal-block border-b border-hairline bg-stonebg scroll-mt-16">
+      <div class="grid lg:grid-cols-12">
+        <div class="lg:col-span-4 min-w-0 p-6 sm:p-10 lg:border-r border-b lg:border-b-0 border-hairline">
+          <div class="font-condensed text-xs font-bold tracking-[0.16em] uppercase text-[#1B4F5E]">05 // Preguntas Frecuentes</div>
+          <h2 class="mt-2 text-2xl font-bold text-slate-900 tracking-tight">
+            Dudas clave antes de iniciar un proyecto
+          </h2>
+        </div>
+
+        <div class="lg:col-span-8 min-w-0 bg-white divide-y divide-hairline">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-stonebg transition-colors cursor-pointer" aria-expanded="true" aria-controls="faq-1">
+              <span class="text-sm sm:text-base font-semibold text-slate-900">1. ¿Cómo operan las apps en faenas sin señal?</span>
+              <svg class="faq-icon w-5 h-5 text-[#1B4F5E]" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M5 7.5l5 5 5-5"/></svg>
+            </button>
+            <div id="faq-1" class="faq-content" data-open="true">
+              <div class="faq-inner px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                Trabajamos con arquitectura <strong>offline-first</strong>: formularios, escaneos QR, firmas y fotos se guardan localmente en el dispositivo y se sincronizan automáticamente al recuperar cobertura, sin duplicaciones ni pérdida de registros.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-stonebg transition-colors cursor-pointer" aria-expanded="false" aria-controls="faq-2">
+              <span class="text-sm sm:text-base font-semibold text-slate-900">2. ¿Quién es dueño del código fuente y los datos?</span>
+              <svg class="faq-icon w-5 h-5 text-[#1B4F5E]" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M5 7.5l5 5 5-5"/></svg>
+            </button>
+            <div id="faq-2" class="faq-content" data-open="false">
+              <div class="faq-inner px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                En desarrollos a medida, <strong>su empresa es propietaria del 100 % del código fuente y de la base de datos</strong>. En nuestros productos propios como Avizor, sus datos siguen siendo suyos y exportables en cualquier momento.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-stonebg transition-colors cursor-pointer" aria-expanded="false" aria-controls="faq-3">
+              <span class="text-sm sm:text-base font-semibold text-slate-900">3. ¿Cómo evitan que la IA invente cifras o exponga datos confidenciales?</span>
+              <svg class="faq-icon w-5 h-5 text-[#1B4F5E]" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M5 7.5l5 5 5-5"/></svg>
+            </button>
+            <div id="faq-3" class="faq-content" data-open="false">
+              <div class="faq-inner px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                Las consultas analíticas se traducen a <strong>SQL en modo solo lectura (READ-ONLY)</strong> sobre vistas controladas, y los agentes que sugieren acciones requieren <strong>aprobación humana (Human-in-the-Loop)</strong> antes de modificar registros.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-stonebg transition-colors cursor-pointer" aria-expanded="false" aria-controls="faq-4">
+              <span class="text-sm sm:text-base font-semibold text-slate-900">4. ¿Trabajan desarrollos a medida o productos propios?</span>
+              <svg class="faq-icon w-5 h-5 text-[#1B4F5E]" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M5 7.5l5 5 5-5"/></svg>
+            </button>
+            <div id="faq-4" class="faq-content" data-open="false">
+              <div class="faq-inner px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                Ambos. Construimos software a medida para procesos específicos de cada empresa (como la plataforma de Reinamar) y también ofrecemos productos propios listos para implementar como Avizor GMAO para flotas.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACTO DIRECTO Y FORMULARIO (12 COLS + DIVISOR 1PX)
+         ========================================================= -->
+    <section id="contacto" class="reveal-block bg-white scroll-mt-16">
+      <div class="grid lg:grid-cols-12">
+
+        <!-- Izquierda (5 cols): Exclusivamente José Vega y Sebastián Vega -->
+        <div class="lg:col-span-5 min-w-0 lg:border-r border-b lg:border-b-0 border-hairline flex flex-col justify-between bg-stonebg">
+          <div class="p-6 sm:p-10">
+            <div class="font-condensed text-xs font-bold tracking-[0.16em] uppercase text-[#1B4F5E]">06 // Contacto Directo</div>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Conversemos sobre su operación
+            </h2>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Agende una sesión de diagnóstico técnico y comercial de 30 minutos con nuestro equipo.
+            </p>
+          </div>
+
+          <div class="border-t border-hairline divide-y divide-hairline bg-white">
+            <!-- José Vega -->
+            <div class="p-6 sm:px-10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">José Vega</h3>
+                  <p class="text-xs font-medium text-[#1B4F5E]">Comercial y Desarrollo de Negocios</p>
+                </div>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1B4F5E]" aria-hidden="true"></span>
+              </div>
+              <div class="mt-3 space-y-1.5 text-sm">
+                <a href="mailto:jose@aptenia.cl" class="block text-slate-700 hover:text-[#1B4F5E] font-medium">jose@aptenia.cl</a>
+                <a href="tel:+56987464196" class="block font-mono text-slate-700 hover:text-[#1B4F5E] tabular-nums">+56 9 8746 4196</a>
+              </div>
+              <div class="mt-4">
+                <a href="https://wa.me/56987464196?text=Hola%20Jos%C3%A9%2C%20me%20gustar%C3%ADa%20coordinar%20una%20reuni%C3%B3n%20con%20Aptenia."
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-secondary w-full !h-10 text-xs">
+                  <svg class="w-3.5 h-3.5 text-[#1B4F5E]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.973 9.973 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.857-.117-.429-.136-.979-.318-1.682-.622-2.959-1.277-4.892-4.254-5.04-4.451-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.425-.069.665.507.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.047 1.131 1.008 2.084 1.32 2.38 1.468.296.148.468.123.64-.074.172-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z"/></svg>
+                  <span>Escribir a José por WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Sebastián Vega -->
+            <div class="p-6 sm:px-10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Sebastián Vega</h3>
+                  <p class="text-xs font-medium text-[#1B4F5E]">Arquitectura de Software, Datos e IA</p>
+                </div>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1B4F5E]" aria-hidden="true"></span>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2 text-sm">
+                <a href="mailto:sebastian@aptenia.cl" class="text-slate-700 hover:text-[#1B4F5E] font-medium">sebastian@aptenia.cl</a>
+                <button type="button" data-copy-text="sebastian@aptenia.cl" class="copy-btn font-mono text-xs font-semibold text-[#1B4F5E] hover:underline cursor-pointer">
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-10 py-4 bg-stonebg text-xs text-slate-500">
+              Santiago, Chile · Atención y levantamiento en terreno en todo el país.
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (7 cols): Formulario Acotado -->
+        <div class="lg:col-span-7 min-w-0 p-6 sm:p-10 lg:p-12">
+          <h3 class="text-xl font-bold text-slate-900">Solicitar diagnóstico técnico</h3>
+          <p class="text-sm text-slate-600 mt-1">Complete los campos y responderemos dentro del mismo día hábil.</p>
+
+          <form id="diagnostic-form" class="mt-6 space-y-4" novalidate>
+            <!-- Honeypot anti-spam -->
+            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-name" class="block text-[13px] font-semibold text-slate-800 mb-1.5">Nombre y cargo *</label>
+                <input id="f-name" name="name" type="text" required placeholder="Ej. Camila Soto, Gerente de Operaciones" class="arch-input" />
+              </div>
+              <div>
+                <label for="f-company" class="block text-[13px] font-semibold text-slate-800 mb-1.5">Empresa *</label>
+                <input id="f-company" name="company" type="text" required placeholder="Nombre de su empresa" class="arch-input" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-contact" class="block text-[13px] font-semibold text-slate-800 mb-1.5">Correo corporativo o teléfono *</label>
+                <input id="f-contact" name="contact" type="text" required placeholder="nombre@empresa.cl / +56 9..." class="arch-input" />
+              </div>
+              <div>
+                <label for="f-area" class="block text-[13px] font-semibold text-slate-800 mb-1.5">Área principal de interés *</label>
+                <select id="f-area" name="area" required class="arch-input">
+                  <option value="Software a medida para operaciones / terreno">Software a medida para operaciones / terreno</option>
+                  <option value="Agentes de IA y copilotos sobre datos propios">Agentes de IA y copilotos sobre datos propios</option>
+                  <option value="Sistema de mantenimiento de flotas (Avizor)">Sistema de mantenimiento de flotas (Avizor)</option>
+                  <option value="Digitalización y reemplazo de planillas Excel">Digitalización y reemplazo de planillas Excel</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="f-notes" class="block text-[13px] font-semibold text-slate-800 mb-1.5">Breve descripción del desafío (opcional)</label>
+              <textarea id="f-notes" name="notes" rows="3" placeholder="Cuéntenos qué proceso desean ordenar, automatizar o integrar..." class="arch-textarea"></textarea>
+            </div>
+
+            <p id="form-error" class="hidden text-xs font-semibold text-red-600"></p>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <button type="submit" id="form-submit-btn" class="btn-primary">
+                <span class="node-dot" aria-hidden="true"></span>
+                <span id="form-submit-label">Enviar solicitud de diagnóstico</span>
+              </button>
+              <span class="text-xs text-slate-500">Sin compromiso · Respuesta en menos de 24 h hábiles.</span>
+            </div>
+
+            <!-- Confirmación inmediata y respaldo -->
+            <div id="form-feedback" class="hidden p-4 rounded-[4px] border border-emerald-200 bg-stonebg text-sm text-slate-800 space-y-3">
+              <div class="flex items-center gap-2 font-semibold text-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span id="form-feedback-title">Solicitud preparada correctamente</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed" id="form-feedback-text"></p>
+              <div class="flex flex-wrap gap-2">
+                <a id="form-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary !h-9 text-xs">
+                  <span class="node-dot" aria-hidden="true"></span>
+                  <span>Enviar por WhatsApp</span>
+                </a>
+                <a id="form-mail-link" href="#" class="btn-secondary !h-9 text-xs">
+                  <span>Abrir en correo</span>
+                </a>
+                <button type="button" id="form-copy-summary-btn" class="btn-secondary !h-9 text-xs">
+                  <span>Copiar resumen</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER MINIMALISTA CON DIVISOR 1PX
+       ========================================================= -->
+  <footer class="w-full border-t border-hairline bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="brand-logo-trigger flex items-center gap-3 cursor-pointer">
+        <svg class="brand-iso w-8 h-8 shrink-0" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="14" cy="14" r="4.5" fill="#1B4F5E"/>
+          <circle cx="36" cy="14" r="4.5" fill="#1B4F5E"/>
+          <circle cx="14" cy="36" r="4.5" fill="#1B4F5E"/>
+          <circle cx="58" cy="36" r="4.5" fill="#1B4F5E"/>
+          <circle cx="36" cy="58" r="4.5" fill="#1B4F5E"/>
+          <circle cx="58" cy="58" r="4.5" fill="#1B4F5E"/>
+          <path class="iso-path" d="M14 58V47H36V25H58V14" stroke="#1B4F5E" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <circle cx="14" cy="58" r="5" fill="#1B4F5E"/>
+          <circle class="iso-node-mid" cx="36" cy="36" r="5" fill="#F87529"/>
+          <circle class="iso-node-end" cx="58" cy="14" r="5" fill="#F87529"/>
+        </svg>
+        <div class="leading-none">
+          <span class="block text-lg font-bold tracking-tight text-[#1B4F5E]">aptenia</span>
+          <span class="block font-condensed text-[9px] font-semibold tracking-[0.14em] text-slate-500 uppercase mt-0.5">Engineering &amp; Software Consultancy</span>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600" aria-label="Navegación del pie">
+        <a href="#capacidades" class="hover:text-[#1B4F5E]">Capacidades</a>
+        <a href="#casos" class="hover:text-[#1B4F5E]">Casos y Productos</a>
+        <a href="#metodo" class="hover:text-[#1B4F5E]">Método</a>
+        <a href="#faq" class="hover:text-[#1B4F5E]">Preguntas</a>
+        <a href="#contacto" class="hover:text-[#1B4F5E]">Contacto</a>
+      </nav>
+    </div>
+    <div class="border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono">
+          <a href="mailto:jose@aptenia.cl" class="hover:text-[#1B4F5E]">jose@aptenia.cl</a>
+          <a href="mailto:sebastian@aptenia.cl" class="hover:text-[#1B4F5E]">sebastian@aptenia.cl</a>
+          <a href="tel:+56987464196" class="hover:text-[#1B4F5E] tabular-nums">+56 9 8746 4196</a>
+        </div>
+        <span>&copy; 2026 Aptenia · Santiago, Chile</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE MÓVIL DISCRETO (48px, solo sm:hidden) -->
+  <a href="https://wa.me/56987464196?text=Hola%20Aptenia%2C%20quisiera%20conversar%20sobre%20un%20proyecto."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="WhatsApp Aptenia"
+     class="sm:hidden fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-[#1B4F5E] text-white shadow-md flex items-center justify-center border border-white/15">
+    <span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-[#F87529] border-2 border-white" aria-hidden="true"></span>
+    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.93 9.93 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.973 9.973 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.857-.117-.429-.136-.979-.318-1.682-.622-2.959-1.277-4.892-4.254-5.04-4.451-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.425-.069.665.507.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.047 1.131 1.008 2.084 1.32 2.38 1.468.296.148.468.123.64-.074.172-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z"/></svg>
+  </a>
+
+  <!-- =========================================================
+       MODALES TÉCNICOS (6 ROLES REINAMAR & 12 MÓDULOS AVIZOR)
+       ========================================================= -->
+  <div id="modal-reinamar" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-reinamar-title">
+    <div class="modal-panel bg-white border border-hairline rounded-[4px] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <div>
+          <span class="font-condensed text-xs font-bold uppercase tracking-wider text-[#1B4F5E]">Caso Cliente · Reinamar LTDA</span>
+          <h3 id="modal-reinamar-title" class="text-xl font-bold text-slate-900 mt-0.5">Arquitectura técnica de 6 roles</h3>
+        </div>
+        <button type="button" class="modal-close-btn w-8 h-8 rounded-[4px] border border-hairline text-slate-600 hover:text-[#1B4F5E] flex items-center justify-center cursor-pointer" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-[4px] border border-hairline bg-stonebg"><strong class="font-mono text-[#1B4F5E] block mb-1">01 · TRABAJADOR (OFFLINE)</strong>Declara prendas, escanea QR de su bolsa reutilizable y confirma orden bloqueada sin señal.</div>
+        <div class="p-3.5 rounded-[4px] border border-hairline bg-stonebg"><strong class="font-mono text-[#1B4F5E] block mb-1">02 · ENCARGADO (OFFLINE)</strong>Registra órdenes por terceros, revisa planillas por turno y otorga V°B II digital.</div>
+        <div class="p-3.5 rounded-[4px] border border-hairline bg-stonebg"><strong class="font-mono text-[#1B4F5E] block mb-1">03 · TRANSPORTISTA (OFFLINE)</strong>Retira bolsas por faena con evidencia en video y firma en pantalla; cierra entregas.</div>
+        <div class="p-3.5 rounded-[4px] border border-hairline bg-stonebg"><strong class="font-mono text-[#1B4F5E] block mb-1">04 · PLANTA LAVANDERÍA</strong>Recepción de camión, pesaje, conteo a ciegas con motivo de diferencias y cierre con etiqueta.</div>
+        <div class="p-3.5 rounded-[4px] border border-hairline bg-stonebg"><strong class="font-mono text-[#1B4F5E] block mb-1">05 · GERENCIA</strong>Panel de órdenes con problemas, kilos lavados, porcentaje de faltantes y consolidados.</div>
+        <div class="p-3.5 rounded-[4px] border border-hairline bg-stonebg"><strong class="font-mono text-[#1B4F5E] block mb-1">06 · ADMINISTRACIÓN</strong>Aprueba correcciones con historial inmutable, gestiona tarifas y emite estados de pago.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-avizor" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-avizor-title">
+    <div class="modal-panel bg-white border border-hairline rounded-[4px] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <div>
+          <span class="font-condensed text-xs font-bold uppercase tracking-wider text-[#1B4F5E]">Producto Propio · Avizor GMAO</span>
+          <h3 id="modal-avizor-title" class="text-xl font-bold text-slate-900 mt-0.5">12 Módulos Integrados</h3>
+        </div>
+        <button type="button" class="modal-close-btn w-8 h-8 rounded-[4px] border border-hairline text-slate-600 hover:text-[#1B4F5E] flex items-center justify-center cursor-pointer" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div class="mt-4 grid sm:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">01. Check List Pre-Uso:</strong> Inspección móvil offline con condiciones no transables.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">02. Órdenes de Trabajo:</strong> Ciclo completo con AST digital y fotos de cierre.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">03. Pautas OEM Duales:</strong> Disparo automático por kilómetros, horómetro o calendario.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">04. Vida Útil (TBO):</strong> Alertas al 80 % de componentes mayores y extensión controlada.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">05. Bandeja Planificador:</strong> Vista unificada de desviaciones en todas las faenas.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">06. Programa Semanal:</strong> Asignación por técnico, carga en horas y cumplimiento.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">07. Control Neumáticos:</strong> Mapa por posición, profundidad, desgaste irregular y CPK.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">08. Predictivo y END:</strong> Análisis de aceite, termografía y generación de OT.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">09. Compras y Repuestos:</strong> Trazabilidad desde solicitud en faena hasta recepción.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">10. Proyección Insumos:</strong> Estimación de aceites, filtros y kits a 1–6 meses.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">11. Código QR por Máquina:</strong> Escaneo directo en faena hacia la ficha e historial.</div>
+        <div class="p-3 rounded-[4px] border border-hairline bg-stonebg"><strong class="text-[#1B4F5E]">12. Indicadores e Informe:</strong> Disponibilidad, MTBF, MTTR e informe mensual en 1 clic.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS VANILLA JS
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Endpoint configurable para producción (Webhook / Resend / Formspree)
+      const WEBHOOK_URL = '';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 0. Pulso de señal en Isotipo Navbar y Footer al hover */
+      document.querySelectorAll('.brand-logo-trigger').forEach((trigger) => {
+        trigger.addEventListener('mouseenter', () => {
+          if (prefersReducedMotion) return;
+          const svg = trigger.querySelector('.brand-iso');
+          if (!svg) return;
+          svg.classList.remove('iso-animate');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              svg.classList.add('iso-animate');
+            });
+          });
+        });
+      });
+
+      /* 2. Entrada casi imperceptible al hacer scroll (una sola vez, nunca en Hero) */
+      const revealBlocks = document.querySelectorAll('.reveal-block');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealBlocks.forEach((el) => observer.observe(el));
+      } else {
+        revealBlocks.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* 3. Menú Móvil Hamburguesa */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (iconOpen) iconOpen.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      /* 4. Pestañas del Hero con ARIA, Flechas e Indicador Deslizante */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const tabIndicator = document.getElementById('hero-tab-indicator');
+
+      function updateTabIndicator(activeTab) {
+        if (!tabIndicator || !activeTab) return;
+        tabIndicator.style.width = `${activeTab.offsetWidth}px`;
+        tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      }
+
+      function activateTab(tab, shouldFocus) {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.setAttribute('tabindex', selected ? '0' : '-1');
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) {
+            panel.classList.toggle('hidden', !selected);
+            if (selected && !prefersReducedMotion) {
+              panel.classList.remove('hero-panel-enter');
+              void panel.offsetWidth;
+              panel.classList.add('hero-panel-enter');
+            }
+          }
+        });
+        updateTabIndicator(tab);
+        if (shouldFocus) tab.focus();
+      }
+
+      const initialActiveTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      updateTabIndicator(initialActiveTab);
+      window.addEventListener('resize', () => {
+        const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+        updateTabIndicator(current);
+      });
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          }
+        });
+      });
+
+      /* 5. Interruptor de Control Administrativo en Reinamar */
+      let reinamarApproved = false;
+      const reinamarToggleBtn = document.getElementById('reinamar-toggle-btn');
+      const reinamarPill = document.getElementById('reinamar-pill');
+      const reinamarOfficeNote = document.getElementById('reinamar-office-note');
+
+      if (reinamarToggleBtn) {
+        reinamarToggleBtn.addEventListener('click', () => {
+          reinamarApproved = !reinamarApproved;
+          if (reinamarApproved) {
+            reinamarPill.className = 'mt-3.5 px-2.5 py-1.5 rounded-[4px] border border-emerald-200 bg-emerald-50 text-[11px] font-medium text-emerald-900 transition-colors duration-200';
+            reinamarPill.textContent = 'Aprobada por Administración (Historial registrado)';
+            reinamarOfficeNote.textContent = 'Orden liberada para emisión y cobro en estado de pago mensual.';
+            reinamarToggleBtn.querySelector('span').textContent = 'Restaurar alerta de diferencia';
+          } else {
+            reinamarPill.className = 'mt-3.5 px-2.5 py-1.5 rounded-[4px] border border-orange-200 bg-orange-50 text-[11px] font-medium text-orange-900 transition-colors duration-200';
+            reinamarPill.textContent = 'Diferencia -1 en planta (Bloqueada)';
+            reinamarOfficeNote.textContent = 'Retenido hasta aprobación administrativa con motivo.';
+            reinamarToggleBtn.querySelector('span').textContent = 'Simular aprobación admin';
+          }
+        });
+      }
+
+      /* 6. Consultas Copiloto SQL */
+      const aiExamples = [
+        {
+          sql: "SELECT faena, COUNT(*) AS ordenes, SUM(diferencia) AS faltantes FROM ordenes_lavado WHERE periodo = '2026-12' GROUP BY faena;",
+          body: "<strong>Minera Demo SpA (Faena Norte)</strong> registra 1 prenda faltante sobre 13 declaradas (7,7 %). Constructora Andes SpA presenta 0 % de desviación en 26 prendas."
+        },
+        {
+          sql: "SELECT equipo_id, sistema, COUNT(*) AS ot_correctivas, SUM(horas_detenido) AS h_det FROM ordenes_trabajo WHERE sistema = '04_HIDRAULICO' GROUP BY equipo_id;",
+          body: "<strong>EX-12 Excavadora</strong> concentra 2 detenciones hidráulicas en 45 días (OT-1042 y OT-0951). Se sugiere inspección predictiva de línea principal y bomba."
+        }
+      ];
+
+      const aiBtns = document.querySelectorAll('.ai-query-btn');
+      const aiSqlBox = document.getElementById('ai-sql-box');
+      const aiAnswerBody = document.getElementById('ai-answer-body');
+
+      aiBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-ai-idx'));
+          aiBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'ai-query-btn min-w-0 text-left p-3 rounded-[4px] border border-[#1B4F5E] bg-white text-xs font-semibold text-[#1B4F5E] cursor-pointer'
+              : 'ai-query-btn min-w-0 text-left p-3 rounded-[4px] border border-hairline bg-white text-xs font-medium text-slate-600 hover:border-[#1B4F5E] cursor-pointer';
+          });
+          aiSqlBox.textContent = aiExamples[idx].sql;
+          aiAnswerBody.innerHTML = aiExamples[idx].body;
+        });
+      });
+
+      /* 7. Modales Técnicos */
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const modal = document.getElementById(btn.getAttribute('data-open-modal'));
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('.modal-close-btn').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      /* 8. Acordeón FAQ */
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.faq-trigger').forEach((other) => {
+            other.setAttribute('aria-expanded', 'false');
+            const otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+            if (otherPanel) otherPanel.setAttribute('data-open', 'false');
+          });
+          if (!expanded) {
+            trigger.setAttribute('aria-expanded', 'true');
+            const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+            if (panel) panel.setAttribute('data-open', 'true');
+          }
+        });
+      });
+
+      /* 9. Pre-selección de área desde fichas */
+      const areaSelect = document.getElementById('f-area');
+      document.querySelectorAll('.select-area-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          const area = link.getAttribute('data-select-area');
+          if (area && areaSelect) areaSelect.value = area;
+        });
+      });
+
+      /* 10. Copiar al portapapeles (compatible con iFrame) */
+      function copyToClipboard(text, targetEl, defaultLabel) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          targetEl.textContent = 'Copiado';
+          setTimeout(() => { targetEl.textContent = defaultLabel; }, 1800);
+        } catch (err) {
+          targetEl.textContent = defaultLabel;
+        }
+        document.body.removeChild(temp);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyToClipboard(btn.getAttribute('data-copy-text'), btn, 'Copiar');
+        });
+      });
+
+      /* 11. Formulario con Webhook + Respaldo WhatsApp / Mailto / Copiar */
+      const form = document.getElementById('diagnostic-form');
+      const formError = document.getElementById('form-error');
+      const formFeedback = document.getElementById('form-feedback');
+      const formFeedbackTitle = document.getElementById('form-feedback-title');
+      const formFeedbackText = document.getElementById('form-feedback-text');
+      const formSubmitBtn = document.getElementById('form-submit-btn');
+      const formSubmitLabel = document.getElementById('form-submit-label');
+      const formWaLink = document.getElementById('form-wa-link');
+      const formMailLink = document.getElementById('form-mail-link');
+      const formCopyBtn = document.getElementById('form-copy-summary-btn');
+      let lastSummaryText = '';
+
+      if (formCopyBtn) {
+        formCopyBtn.addEventListener('click', () => {
+          if (lastSummaryText) {
+            copyToClipboard(lastSummaryText, formCopyBtn.querySelector('span'), 'Copiar resumen');
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          formError.classList.add('hidden');
+
+          if (document.getElementById('f-website').value.trim() !== '') return;
+
+          const name = document.getElementById('f-name').value.trim();
+          const company = document.getElementById('f-company').value.trim();
+          const contact = document.getElementById('f-contact').value.trim();
+          const area = document.getElementById('f-area').value;
+          const notes = document.getElementById('f-notes').value.trim();
+
+          if (!name || !company || !contact) {
+            formError.textContent = 'Por favor complete su nombre, empresa y correo o teléfono.';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          const payload = { name, company, contact, area, notes, source: 'aptenia.cl', timestamp: new Date().toISOString() };
+          lastSummaryText = `Solicitud de diagnóstico técnico — Aptenia\n• Nombre y cargo: ${name}\n• Empresa: ${company}\n• Contacto: ${contact}\n• Interés: ${area}${notes ? `\n• Desafío: ${notes}` : ''}`;
+          const encoded = encodeURIComponent(lastSummaryText);
+
+          formWaLink.href = `https://wa.me/56987464196?text=${encoded}`;
+          formMailLink.href = `mailto:jose@aptenia.cl,sebastian@aptenia.cl?subject=${encodeURIComponent('Diagnóstico técnico — ' + company)}&body=${encoded}`;
+
+          if (WEBHOOK_URL) {
+            formSubmitBtn.disabled = true;
+            formSubmitLabel.textContent = 'Enviando solicitud...';
+            try {
+              const res = await fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) throw new Error('Error en webhook');
+              formFeedbackTitle.textContent = 'Solicitud enviada correctamente';
+              formFeedbackText.textContent = `Recibimos los datos de ${company}. José o Sebastián responderá a ${contact} dentro del día hábil.`;
+            } catch (err) {
+              formFeedbackTitle.textContent = 'Resumen listo para envío directo';
+              formFeedbackText.textContent = `No pudimos conectar con el servidor automático, pero su resumen para ${company} está listo para enviar por WhatsApp o correo.`;
+            } finally {
+              formSubmitBtn.disabled = false;
+              formSubmitLabel.textContent = 'Enviar solicitud de diagnóstico';
+            }
+          } else {
+            formFeedbackTitle.textContent = 'Solicitud preparada correctamente';
+            formFeedbackText.textContent = `Resumen listo para ${company} (${area}). Puede enviarlo por WhatsApp a Comercial, abrir su correo o copiar el resumen.`;
+          }
+
+          formFeedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
